@@ -1,0 +1,9 @@
+# HPO Historical Integration
+
+The [Human Phenotype Ontology](https://human-phenotype-ontology.github.io/) represents phenotypic abnormalities as a directed acyclic graph with potentially multiple parents. Its ontology files define terms and edges; disease annotations and gene/phenotype associations are separate resources, not patient observations. See the [OBO Foundry HPO entry](https://obofoundry.org/ontology/hp.html) for upstream sources and reuse terms.
+
+The [historical CVB work](https://github.com/OHDSI/CustomVocabularyBuilder/blob/48c6361fc81011f69dddcd08c5a72c4722ee54a0/legacy/HPO/README.md) curated reviewed one-to-one alignments to OMOP. Preserve the HPO identifier separately from any numeric OMOP concept ID. In the historical policy, compatible IDs were reused from the applicable Athena release where available; otherwise local IDs could be introduced. Released mappings in that work used a reviewed target to inform domain and concept class. This was a project policy, not a universal rule for all HPO content or for the shared Builder.
+
+**Limit of the historical work:** the README describes a mapping-first layer, without materialized OMOP ancestor closure. Do not expect HPO-native descendant expansion in ATLAS from that archived mapping alone. Verify the actual hierarchy and mappings in your selected Athena version independently.
+
+**Current Builder status:** the repository contains [an archived HPO mapping file](https://github.com/OHDSI/CustomVocabularyBuilder/tree/48c6361fc81011f69dddcd08c5a72c4722ee54a0/legacy/HPO/Mappings) but no `projects/hpo/project.yml` in this source revision. The historical README references an Ontology output but no HPO `Ontology/` directory is tracked here. Do not present this as a current Builder-generated release. If it is registered later, document the chosen input path, upstream version and permitted redistribution, and test preservation of multiple parents separately.
