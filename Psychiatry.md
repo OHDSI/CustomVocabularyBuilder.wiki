@@ -1,0 +1,3 @@
+# Psychiatry
+
+**Project:** `psychiatry` · **Vocabulary:** `PSYCHIATRY` · **Route:** configured mapping CSV. The [project configuration](https://github.com/OHDSI/CustomVocabularyBuilder/blob/48c6361fc81011f69dddcd08c5a72c4722ee54a0/projects/psychiatry/project.yml) identifies the active input. [Historical mappings and deltas](https://github.com/OHDSI/CustomVocabularyBuilder/tree/48c6361fc81011f69dddcd08c5a72c4722ee54a0/legacy/PSYCHIATRY) are comparison material.
