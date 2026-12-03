@@ -1,0 +1,3 @@
+**Project:** `dicom` · **Vocabulary:** `DICOM` · **Route:** prepared deltas from [legacy/DICOM/Ontology](https://github.com/OHDSI/CustomVocabularyBuilder/tree/48c6361fc81011f69dddcd08c5a72c4722ee54a0/legacy/DICOM/Ontology). The [project configuration](https://github.com/OHDSI/CustomVocabularyBuilder/blob/48c6361fc81011f69dddcd08c5a72c4722ee54a0/projects/dicom/project.yml) defines the ID block and forces the first vocabulary ID for sheet-based operations if a sheet is used in another context.
+
+DICOM stands for Digital Imaging and Communications in Medicine. Inspect the package to distinguish concepts representing an imaging procedure from concepts describing a modality, anatomic site or another attribute.
