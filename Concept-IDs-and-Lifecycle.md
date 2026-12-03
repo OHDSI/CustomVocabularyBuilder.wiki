@@ -1,0 +1,10 @@
+A project reserves a half-open block: `id_start` is included and `id_end` is excluded. Confirm that a new block is in the custom two-billion ID space, fits within PostgreSQL signed integer limits, and does not overlap another configured block. Reserve the range through project review before distributing IDs. The [catalogue](Vocabulary-Catalogue) shows this checkout's registered ranges, not an independent allocator.
+
+- Use the last published package to recover an existing term's ID; supply it in `source_concept_id`. Compare the intended vocabulary and original code as well. Never allocate solely from a display label.
+- Builder resolves existing custom IDs against the project and otherwise matches by vocabulary and normalized code. Maintain an original-to-generated code crosswalk when normalization or length limits change a code. The current sheet path shortens long codes with a hash suffix; a historical package may use a different suffix.
+- Sheet builds allocate non-standard IDs upward and Standard IDs downward on opposite sides of the configured split. Leave capacity in both bands; do not infer new IDs from row order or manually reuse a retired ID.
+- A new source concept with `Maps to` or `Maps to value` is non-standard; without those mapping edges Builder can create a local Standard concept with a self-map. Published flags are generally preserved for existing terms, except during deprecation/reactivation. Review changes to standardness explicitly.
+- For sheet builds, disappearing concepts and relationships are deprecated rather than deleted. A build that would deprecate more than the default 10% guard permits is refused. For prepared deltas keep already-published rows and represent retirement with the applicable validity fields and `invalid_reason`; omission can trigger the no-deletion guard.
+- A new edition does not automatically retire another vocabulary. Agree with contributors and consumers on any retirement, replacement path, and ID continuity first.
+
+Review `id_continuity.csv`, the deprecation and relationship diffs, and the [release manifest](Release-Packages-and-Provenance) before approval.
