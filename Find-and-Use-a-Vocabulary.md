@@ -1,0 +1,7 @@
+1. Find the project and its scope in the [Vocabulary Catalogue](Vocabulary-Catalogue).
+2. Check [GitHub Releases](https://github.com/OHDSI/CustomVocabularyBuilder/releases) for a published ZIP with the project ID in the tag. If none is listed, do not substitute an Actions candidate or archived CSVs and call them the current release. Use an explicitly identified snapshot or ask the maintainers which artifact to use.
+3. Extract the ZIP. Read `manifest.json`: record the tag, build commit and baseline vocabulary version. Keep `Mappings/`, `Ontology/` and any `Provenance/` together.
+4. To inspect terms and relationships in the [Browser](https://github.com/OHDSI/CustomVocabularyBrowser), choose **Choose local folder** and select the extracted `Ontology/` directory. Check the expected vocabulary IDs and, where relevant, a representative relationship. Browser viewing does not load the content into an OMOP database.
+5. For database use, test in a development vocabulary schema against a licensed, compatible Athena baseline. Check referenced targets, ID collisions, active dates, relationship direction and ancestry. Compare counts against the selected package. If using these mappings for clinical ETL, also test the source context, destination table and relevant value or unit fields on representative records.
+
+Scope, versions and source permissions are package-specific. See [Release Packages and Provenance](Release-Packages-and-Provenance) for file contents and [MIMIC-IV](MIMIC-IV) for a worked integration checklist.
