@@ -11,3 +11,9 @@
 | TLS/permission error | Approved endpoint, trust settings, core read/write separation, and delta-schema permissions | Follow site configuration; do not disable verification to proceed. |
 | Browser fails to load | Selected the ZIP root rather than `Ontology/`, missing tables, unsupported package layout | Extract the full archive, select `Ontology/`, and record the release/Browser versions if still failing. |
 | Candidate and release differ | Commit, baseline, live input, apply-time database state | Compare manifests and re-review changes. Do not call the release the reviewed candidate without evidence. |
+| `would abort`: N mapping rows have a blank or invalid `mapping_justification` | `review/justification_issues.csv` (sheet, row, value) | Fill in a SEMAPV identifier such as `semapv:ManualMappingCuration` for what was actually done. Nothing is defaulted. |
+| `would abort`: Is a cycle, or check 24 fails | `validation/24_transitive_cycles.csv`; `Is a` rows that point to themselves or loop back, including through a core concept | Remove or restructure the offending `Is a` rows in the sheet. |
+| `would abort`: sheet IDs belong to a concept with another code or vocabulary | `id_continuity.csv` | Correct the `source_concept_id`, or clear it; the build matches by code. |
+| Check `did not finish` | `validation.csv` status and the error in `validation/<check>.csv`; `CVB_CHECK_TIMEOUT` | Run that check alone with `CVB_CHECKS`; check that `bin/cvb indexes` has been run on the core tables. |
+| A Standard concept became non-Standard | `standard_status_changes.csv` | Expected when the sheet maps it to another concept. Remove the mapping to keep it Standard. |
+| A run is stuck on connecting, or `CREATE OR REPLACE VIEW` waits | `pg_stat_activity` for sessions left by a cancelled run | Cancelled GitHub runs can leave database sessions holding locks. Ask the database owner to end the orphaned sessions. |

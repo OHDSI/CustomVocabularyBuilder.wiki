@@ -22,6 +22,10 @@ bin/cvb build "$PROJECT" --file mapping.csv --dry-run
 
 For a project configured to use prepared deltas, omit the sheet check and `--file`; the configured `legacy_dir` is the input. For multi-tab projects, use the configured ordered sources unless you intend to replace the mapping input for the run; do not accidentally build a full update from one tab.
 
+## Indexes and timeouts
+
+Run `bin/cvb indexes` once against a database with a large core vocabulary. It creates four indexes on the core tables (`concept_relationship` on `(concept_id_1, relationship_id)` and `(concept_id_2, relationship_id)`, `concept_ancestor` on `(ancestor_concept_id)`, and `concept` on `(vocabulary_id, concept_code)`) with `CREATE INDEX CONCURRENTLY IF NOT EXISTS`, so it is safe to repeat and does not block readers, but the account needs permission to create indexes on those tables. The checks set `enable_nestloop = off` for their own session and reset it afterwards. Environment variables: `CVB_CHECK_TIMEOUT` (seconds allowed per check, default 900) and `CVB_CHECKS` (a regular expression that runs only the matching checks, for example `CVB_CHECKS='^24'`).
+
 ## After the dry run
 
 Review `release/<project>/review/` and `release/<project>/package/`. Stop on an unexpected rejection, retirement or apply blocker. `bin/cvb validate <project>` checks the installed project state, not the rolled-back candidate. `bin/cvb export <project>` writes current delta CSVs separately from the candidate package. **Do not remove `--dry-run` as a troubleshooting step**; an apply can write changes. See [Troubleshooting](Troubleshooting).
